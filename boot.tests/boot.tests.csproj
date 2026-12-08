@@ -16,7 +16,7 @@
 
     <ItemGroup>
       <ProjectReference Include="..\boot_portal\boot_portal.csproj" />
-      <PackageReference Include="System.Security.Cryptography.Xml" Version="9.0.19" PrivateAssets="all" />
+      <PackageReference Include="System.Security.Cryptography.Xml" Version="9.0.21" PrivateAssets="all" />
     </ItemGroup>
 
     <ItemGroup>
