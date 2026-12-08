@@ -116,6 +116,7 @@ Notes:
 - Public beta operators should use `:latest`, `:main`, or a pinned release tag. Staging nodes may intentionally track `:develop`.
 - To build locally from source instead, run `docker compose -f docker-compose.yml -f docker-compose.build.yml up -d --build`.
 - To pin a specific published image, set `GRIDPOOL_BOOT_IMAGE`, for example `GRIDPOOL_BOOT_IMAGE=ghcr.io/gridlabs-science/boot-protocol:sha-abc1234 docker compose up -d`.
+- Docker rotates GridPool console logs at 10 MiB and retains up to three files. For an existing deployment, use `docker compose up -d --no-deps --force-recreate boot-portal` after updating the Compose file; restarting alone does not apply the limit. This preserves the `./data` mount.
 - The container is set up for HTTP on the WebUI by default.  Terminate TLS at a reverse proxy, Cloudflare tunnel, or similar edge layer.
 - The image runs as non-root UID/GID `1000` and creates `/data/boot_portal_config.json` from `docker/boot_portal_config.sample.json` if no config exists.
 - The default sample explicitly uses `bitcoin_notification_mode = "external-fallback"` so a local `bitcoind` is not required for first boot.

@@ -3,6 +3,11 @@ services:
     image: ${GRIDPOOL_BOOT_IMAGE:-ghcr.io/gridlabs-science/boot-protocol:latest}
     container_name: boot-portal
     restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
     environment:
       BOOT_PORTAL_CONFIG_PATH: /data/boot_portal_config.json
       BOOT_PORTAL_LOCAL_CONFIG_PATH: /data/boot_portal_config.local.json
