@@ -3,6 +3,7 @@ namespace boot_portal.Models;
 public sealed class LocalMiningTelemetryBatchDto
 {
     public string SourceInstance { get; set; } = string.Empty;
+    public int ChannelScopeVersion { get; set; }
     public List<LocalMiningTelemetryEntryDto> Entries { get; set; } = [];
 }
 

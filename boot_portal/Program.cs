@@ -326,6 +326,8 @@ public class Program
 
             builder.Services.AddRazorPages(); // For serving simple HTML pages
             builder.Services.AddControllers();
+            builder.Services.AddCors(options => options.AddPolicy("foundation-website", policy =>
+                policy.WithOrigins(FoundationDonationTelemetry.Website).WithMethods("GET")));
             builder.Services.AddSignalR();    // For real-time updates
             builder.Services.AddResponseCompression(options =>
             {
@@ -342,6 +344,8 @@ public class Program
             builder.Services.AddSingleton<BootProtocolStateService>();
             builder.Services.AddSingleton<DashboardRevisionService>();
             builder.Services.AddSingleton<DashboardReadModelService>();
+            builder.Services.AddSingleton<FoundationDonationTelemetry>(services =>
+                new(services.GetRequiredService<PoolConfig>(), TimeProvider.System));
             builder.Services.AddSingleton<LocalMiningAdapterAuth>();
             builder.Services.AddSingleton<BootPeerSessionManager>();
             builder.Services.AddSingleton<BootPeerUdpRelayService>();
@@ -516,6 +520,7 @@ public class Program
             }
             app.UseWebSockets();
             app.UseRouting();
+            app.UseCors();
             app.UseRateLimiter();
             if (_poolConfig.EnableWebUi)
             {

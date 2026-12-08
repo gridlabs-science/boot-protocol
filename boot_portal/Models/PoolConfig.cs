@@ -17,6 +17,9 @@ public class PoolConfig
     [JsonPropertyName("bitcoin_network")]
     public string BitcoinNetwork { get; set; } = BitcoinScript.Mainnet;
 
+    [JsonPropertyName("enable_foundation_donation_feed")]
+    public bool EnableFoundationDonationFeed { get; set; }
+
     [JsonPropertyName("pool_payout_script")]
     public string PoolPayoutScript { get; set; } = string.Empty;
 
