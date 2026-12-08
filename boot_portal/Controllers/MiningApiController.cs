@@ -17,6 +17,7 @@ public class MiningApiController : ControllerBase
     private readonly PoolConfig _poolConfig;
     private readonly BootProtocolStateService _stateService;
     private readonly LocalMiningAdapterAuth? _localAdapterAuth;
+    private readonly FoundationDonationTelemetry? _foundation;
     private readonly ILogger<MiningApiController> _logger;
 
     [Microsoft.Extensions.DependencyInjection.ActivatorUtilitiesConstructor]
@@ -24,11 +25,13 @@ public class MiningApiController : ControllerBase
         PoolConfig poolConfig,
         BootProtocolStateService stateService,
         LocalMiningAdapterAuth localAdapterAuth,
-        ILogger<MiningApiController> logger)
+        ILogger<MiningApiController> logger,
+        FoundationDonationTelemetry? foundation = null)
     {
         _poolConfig = poolConfig;
         _stateService = stateService;
         _localAdapterAuth = localAdapterAuth;
+        _foundation = foundation;
         _logger = logger;
     }
 
@@ -239,7 +242,10 @@ public class MiningApiController : ControllerBase
 
         try
         {
-            return Ok(_stateService.RecordLocalMiningTelemetryBatch(batch, ResolveLocalAdapterSource()));
+            string source = ResolveLocalAdapterSource();
+            var result = _stateService.RecordLocalMiningTelemetryBatch(batch, source);
+            _foundation?.Observe(batch, source);
+            return Ok(result);
         }
         catch (ArgumentException ex)
         {
